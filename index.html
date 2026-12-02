@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOTODAMA // Iconic Anime Quotes</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Oswald (for bold anime headers), and Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+JP:wght@700;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                        jp: ['Noto Sans JP', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#08090f',
+                        cardbg: 'rgba(18, 21, 33, 0.75)',
+                        naruto: '#ff6b00',
+                        luffy: '#ff2a4b',
+                        gojo: '#00e5ff',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Anime Aesthetic Styles & Animations */
+        body {
+            background-color: #08090f;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(255, 107, 0, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 229, 255, 0.08), transparent 25%),
+                radial-gradient(circle at 50% 80%, rgba(255, 42, 75, 0.08), transparent 30%);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Halftone Manga Dot Pattern Overlay */
+        .manga-dots {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Glassmorphism Card */
+        .glass-panel {
+            background: rgba(16, 19, 30, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Quote Reveal Animation */
+        @keyframes quoteSlam {
+            0% {
+                opacity: 0;
+                transform: translateY(16px) scale(0.97);
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        .animate-quote-reveal {
+            animation: quoteSlam 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Floating Portrait Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .float-portrait {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08090f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between manga-dots selection:bg-cyan-500 selection:text-black">
+
+    <!-- Background Decorative Kanji Watermark -->
+    <div id="bg-kanji" class="fixed inset-0 pointer-events-none flex items-center justify-center overflow-hidden opacity-[0.03] select-none z-0 transition-all duration-700">
+        <span class="font-jp font-black text-[28rem] sm:text-[40rem] leading-none">忍</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="relative z-10 w-full border-b border-white/10 glass-panel sticky top-0">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 via-rose-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-rose-500/20">
+                    <span class="font-jp font-black text-white text-lg">言</span>
+                </div>
+                <div>
+                    <h1 class="font-display text-2xl tracking-wider font-bold text-white leading-none">
+                        KOTODAMA <span class="text-xs font-sans font-semibold px-2 py-0.5 rounded-full bg-white/10 text-cyan-300 align-middle ml-1">言霊</span>
+                    </h1>
+                    <p class="text-xs text-slate-400 tracking-wide">ICONIC ANIME ARCHIVE</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <!-- Random Shuffle Button -->
+                <button onclick="shuffleCharacter()" class="group flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-sm font-semibold text-white transition-all active:scale-95 cursor-pointer">
+                    <svg class="w-4 h-4 text-cyan-400 group-hover:rotate-180 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span>Random Quote</span>
+                </button>
+
+                <!-- Free Hosting Guide Modal Button -->
+                <button onclick="toggleDeployModal(true)" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all active:scale-95 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                    </svg>
+                    <span class="hidden sm:inline">Go Live Free</span>
+                    <span class="sm:hidden">Host</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col gap-10">
+
+        <!-- Hero Spotlight Section (Active Character Quote Showcase) -->
+        <section id="spotlight-container" class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden transition-all duration-500 border-t-2" style="border-color: #ff6b00; box-shadow: 0 20px 50px -15px rgba(255, 107, 0, 0.2);">
+            
+            <!-- Dynamic Glow Orb -->
+            <div id="spotlight-glow" class="absolute -right-20 -top-20 w-80 h-80 rounded-full blur-3xl opacity-25 pointer-events-none transition-colors duration-700" style="background-color: #ff6b00;"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                
+                <!-- Left: Custom Vector Anime Character Portrait -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div id="spotlight-avatar-frame" class="relative w-56 h-56 sm:w-72 sm:h-72 rounded-3xl p-1.5 bg-gradient-to-br from-orange-500 to-amber-300 shadow-2xl float-portrait transition-all duration-500">
+                        <div class="w-full h-full bg-[#0c0e17] rounded-[20px] overflow-hidden flex items-center justify-center relative" id="spotlight-svg-wrapper">
+                            <!-- SVG Injected via JS -->
+                        </div>
+                        <!-- Character Number Badge -->
+                        <div id="spotlight-number" class="absolute -bottom-3 -right-3 px-4 py-1.5 rounded-xl bg-slate-900 border border-white/15 font-display text-lg font-bold tracking-widest text-orange-400 shadow-xl">
+                            #01
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Famous Line & Character Metadata -->
+                <div class="lg:col-span-7 flex flex-col justify-center text-center lg:text-left">
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-4">
+                        <span id="spotlight-anime" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-widest bg-orange-500/20 text-orange-400 border border-orange-500/30">
+                            NARUTO SHIPPUDEN
+                        </span>
+                        <span id="spotlight-jp-title" class="font-jp text-xs text-slate-400 font-bold tracking-widest">
+                            うずまきナルト
+                        </span>
+                    </div>
+
+                    <!-- Quote Block -->
+                    <div id="quote-anim-box" class="animate-quote-reveal">
+                        <div class="relative">
+                            <svg class="w-10 h-10 text-white/10 absolute -top-5 -left-2 hidden sm:block" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                            </svg>
+                            <blockquote id="spotlight-quote" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white leading-snug tracking-tight mb-6 relative z-10">
+                                "I'm not gonna run away, I never go back on my word! That's my nindo: my ninja way!"
+                            </blockquote>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-white/10">
+                            <div>
+                                <h2 id="spotlight-name" class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">
+                                    Naruto Uzumaki
+                                </h2>
+                                <p id="spotlight-epithet" class="text-sm text-slate-400">
+                                    Seventh Hokage • Hero of the Hidden Leaf
+                                </p>
+                            </div>
+
+                            <!-- Copy Quote Button -->
+                            <button onclick="copyActiveQuote()" id="copy-btn" class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-bold text-white transition-all active:scale-95 cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                                <span>Copy Quote</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Character Selection Cards Grid -->
+        <section>
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="font-display text-xl uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                    <span class="w-2 h-6 rounded-full bg-cyan-400 inline-block"></span>
+                    Select Character
+                </h3>
+                <span class="text-xs text-slate-500 font-medium">Tap a card to reveal their quote</span>
+            </div>
+
+            <div id="character-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Cards generated dynamically via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/10 py-6 text-center text-xs text-slate-500">
+        <p>Built with pure HTML, Tailwind CSS & Custom SVG Vector Art • Ready for Free Static Hosting</p>
+    </footer>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900/95 border border-cyan-400/40 text-white text-sm font-semibold shadow-2xl shadow-cyan-500/20 transition-all duration-300 opacity-0 translate-y-6 pointer-events-none">
+        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+        <span id="toast-message">Quote copied to clipboard!</span>
+    </div>
+
+    <!-- Free Hosting Instructions Modal -->
+    <div id="deploy-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-panel max-w-lg w-full rounded-3xl p-6 sm:p-8 border border-white/15 shadow-2xl relative animate-quote-reveal">
+            <button onclick="toggleDeployModal(false)" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer">
+                ✕
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-lg">
+                    🚀
+                </div>
+                <div>
+                    <h3 class="font-display text-2xl font-bold text-white tracking-wide">HOST THIS SITE FOR FREE</h3>
+                    <p class="text-xs text-slate-400">Zero cost • Takes under 60 seconds</p>
+                </div>
+            </div>
+
+            <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                    <h4 class="font-bold text-cyan-400 mb-1">Method 1: Netlify Drop (Fastest - No Account Needed)</h4>
+                    <ol class="list-decimal list-inside space-y-1 text-slate-300 text-xs sm:text-sm">
+                        <li>Save this code as a file named <code class="px-1.5 py-0.5 rounded bg-black/50 text-orange-300">index.html</code> inside a folder.</li>
+                        <li>Go to <span class="text-white font-semibold underline">app.netlify.com/drop</span> in your browser.</li>
+                        <li>Drag and drop your folder onto the page—your site goes live immediately with a free link!</li>
+                    </ol>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                    <h4 class="font-bold text-orange-400 mb-1">Method 2: GitHub Pages (Best for Permanent Hosting)</h4>
+                    <ol class="list-decimal list-inside space-y-1 text-slate-300 text-xs sm:text-sm">
+                        <li>Create a free repository on <span class="text-white font-semibold">GitHub.com</span> and upload <code class="px-1.5 py-0.5 rounded bg-black/50 text-orange-300">index.html</code>.</li>
+                        <li>Open <span class="text-white font-semibold">Settings → Pages</span> in your repository.</li>
+                        <li>Select <span class="text-white font-semibold">main</span> branch and click <span class="text-white font-semibold">Save</span> to get your free <code class="text-cyan-300">.github.io</code> URL.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <button onclick="toggleDeployModal(false)" class="mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 font-bold text-slate-950 hover:opacity-95 transition-opacity cursor-pointer">
+                Got it!
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic & Custom SVG Artwork -->
+    <script>
+        // Anime Characters Database with Self-Contained High-Res Vector Artwork
+        const characters = [
+            {
+                id: 'naruto',
+                number: '#01',
+                name: 'Naruto Uzumaki',
+                jpName: 'うずまきナルト',
+                kanji: '忍',
+                anime: 'Naruto Shippuden',
+                epithet: 'Seventh Hokage • Hero of the Hidden Leaf',
+                quote: "I'm not gonna run away, I never go back on my word! That's my nindo: my ninja way!",
+                accentHex: '#ff6b00',
+                glowRgba: 'rgba(255, 107, 0, 0.22)',
+                gradientClasses: 'from-orange-500 to-amber-400',
+                badgeClasses: 'bg-orange-500/20 text-orange-400 border-orange-500/30',
+                textAccentClass: 'text-orange-400',
+                // Custom Anime Vector Illustration (Naruto)
+                svgArt: `
+                <svg viewBox="0 0 300 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="narutoBg" cx="50%" cy="50%" r="55%">
+                            <stop offset="0%" stop-color="#ff6b00" stop-opacity="0.45"/>
+                            <stop offset="100%" stop-color="#0c0e17" stop-opacity="1"/>
+                        </radialGradient>
+                        <linearGradient id="narutoHair" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffe600"/>
+                            <stop offset="100%" stop-color="#ff9900"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="300" height="300" fill="url(#narutoBg)"/>
+                    <!-- Chakra Aura Rings -->
+                    <circle cx="150" cy="150" r="115" fill="none" stroke="#ff6b00" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.5"/>
+                    <circle cx="150" cy="150" r="95" fill="none" stroke="#ffb700" stroke-width="1" opacity="0.35"/>
+                    <!-- Jacket Collar -->
+                    <path d="M65 280 Q85 215 150 215 Q215 215 235 280 Z" fill="#18181b" stroke="#ff6b00" stroke-width="4"/>
+                    <path d="M115 218 L150 275 L185 218 Z" fill="#ff6b00"/>
+                    <!-- Neck -->
+                    <rect x="130" y="185" width="40" height="40" rx="10" fill="#f6c29f"/>
+                    <!-- Spiky Blonde Hair Back -->
+                    <polygon points="150,25 125,75 85,55 95,105 55,115 88,145 212,145 245,115 205,105 215,55 175,75" fill="url(#narutoHair)"/>
+                    <!-- Face -->
+                    <path d="M98 115 C98 175 122 202 150 202 C178 202 202 175 202 115 Z" fill="#fdd2b5"/>
+                    <!-- Leaf Headband -->
+                    <path d="M94 98 Q150 86 206 98 L204 122 Q150 110 96 122 Z" fill="#1e293b"/>
+                    <rect x="118" y="95" width="64" height="24" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+                    <!-- Hidden Leaf Spiral Symbol -->
+                    <path d="M150 107 m-6,0 a6,6 0 1,0 12,0 a4,4 0 1,0 -8,0 a2,2 0 1,0 4,0 M156 107 L161 102 M144 111 L139 113" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Front Hair Spikes -->
+                    <polygon points="105,95 118,65 132,93" fill="url(#narutoHair)"/>
+                    <polygon points="135,92 150,55 165,92" fill="url(#narutoHair)"/>
+                    <polygon points="168,93 182,65 195,95" fill="url(#narutoHair)"/>
+                    <!-- Determined Eyes -->
+                    <path d="M112 136 L136 141 L114 146 Z" fill="#ffffff"/>
+                    <circle cx="125" cy="141" r="4.5" fill="#0ea5e9"/>
+                    <path d="M188 136 L164 141 L186 146 Z" fill="#ffffff"/>
+                    <circle cx="175" cy="141" r="4.5" fill="#0ea5e9"/>
+                    <!-- Eyebrows -->
+                    <path d="M110 129 L138 136" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M190 129 L162 136" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
+                    <!-- Iconic Whisker Marks -->
+                    <g stroke="#9a3412" stroke-width="2.2" stroke-linecap="round" opacity="0.75">
+                        <line x1="106" y1="156" x2="122" y2="158"/>
+                        <line x1="105" y1="164" x2="122" y2="165"/>
+                        <line x1="108" y1="172" x2="123" y2="172"/>
+                        <line x1="194" y1="156" x2="178" y2="158"/>
+                        <line x1="195" y1="164" x2="178" y2="165"/>
+                        <line x1="192" y1="172" x2="177" y2="172"/>
+                    </g>
+                    <!-- Confident Grin -->
+                    <path d="M134 178 Q150 190 166 178 Q150 183 134 178 Z" fill="#ffffff" stroke="#7c2d12" stroke-width="1.5"/>
+                </svg>`
+            },
+            {
+                id: 'luffy',
+                number: '#02',
+                name: 'Monkey D. Luffy',
+                jpName: 'モンキー・D・ルフィ',
+                kanji: '海',
+                anime: 'One Piece',
+                epithet: 'Captain of the Straw Hat Pirates • Fifth Emperor',
+                quote: "If you don't take risks, you can't create a future! I'm gonna be King of the Pirates!",
+                accentHex: '#ff2a4b',
+                glowRgba: 'rgba(255, 42, 75, 0.22)',
+                gradientClasses: 'from-rose-600 to-amber-500',
+                badgeClasses: 'bg-rose-500/20 text-rose-400 border-rose-500/30',
+                textAccentClass: 'text-rose-400',
+                // Custom Anime Vector Illustration (Luffy)
+                svgArt: `
+                <svg viewBox="0 0 300 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="luffyBg" cx="50%" cy="50%" r="55%">
+                            <stop offset="0%" stop-color="#ff2a4b" stop-opacity="0.45"/>
+                            <stop offset="100%" stop-color="#0c0e17" stop-opacity="1"/>
+                        </radialGradient>
+                        <linearGradient id="strawHat" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fde047"/>
+                            <stop offset="100%" stop-color="#ca8a04"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="300" height="300" fill="url(#luffyBg)"/>
+                    <!-- Straw Hat Brim (Back) -->
+                    <ellipse cx="150" cy="112" rx="118" ry="42" fill="#a16207" stroke="#713f12" stroke-width="2"/>
+                    <ellipse cx="150" cy="108" rx="114" ry="38" fill="url(#strawHat)"/>
+                    <!-- Red Vest & Chest -->
+                    <path d="M62 280 Q85 215 150 215 Q215 215 238 280 Z" fill="#e11d48"/>
+                    <path d="M124 216 L150 280 L176 216 Z" fill="#f6c29f"/>
+                    <!-- X Scar on Chest -->
+                    <path d="M142 242 L158 258 M158 242 L142 258" stroke="#be123c" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Neck -->
+                    <rect x="131" y="185" width="38" height="38" rx="8" fill="#f6c29f"/>
+                    <!-- Face -->
+                    <path d="M98 112 C98 172 120 198 150 198 C180 198 202 172 202 112 Z" fill="#fdd2b5"/>
+                    <!-- Messy Black Hair -->
+                    <path d="M92 122 L84 102 L104 106 L112 86 L132 102 L150 84 L168 102 L188 86 L196 106 L216 102 L208 122 Z" fill="#0f172a"/>
+                    <!-- Straw Hat Crown & Red Ribbon -->
+                    <path d="M94 94 Q150 32 206 94 Z" fill="url(#strawHat)"/>
+                    <path d="M95 88 Q150 98 205 88 L207 98 Q150 108 93 98 Z" fill="#e11d48"/>
+                    <!-- Wide Energetic Eyes -->
+                    <circle cx="125" cy="136" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                    <circle cx="125" cy="136" r="4.5" fill="#0f172a"/>
+                    <circle cx="175" cy="136" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                    <circle cx="175" cy="136" r="4.5" fill="#0f172a"/>
+                    <!-- Scar Under Left Eye -->
+                    <path d="M167 151 Q176 155 185 151" fill="none" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="173" y1="149" x2="173" y2="155" stroke="#9f1239" stroke-width="1.8"/>
+                    <line x1="179" y1="149" x2="179" y2="155" stroke="#9f1239" stroke-width="1.8"/>
+                    <!-- Classic Luffy Huge Smile -->
+                    <path d="M116 164 Q150 198 184 164 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+                    <line x1="122" y1="172" x2="178" y2="172" stroke="#0f172a" stroke-width="1.5"/>
+                    <line x1="138" y1="165" x2="138" y2="180" stroke="#0f172a" stroke-width="1.5"/>
+                    <line x1="150" y1="165" x2="150" y2="182" stroke="#0f172a" stroke-width="1.5"/>
+                    <line x1="162" y1="165" x2="162" y2="180" stroke="#0f172a" stroke-width="1.5"/>
+                </svg>`
+            },
+            {
+                id: 'gojo',
+                number: '#03',
+                name: 'Satoru Gojo',
+                jpName: '五条悟',
+                kanji: '無',
+                anime: 'Jujutsu Kaisen',
+                epithet: 'The Strongest Jujutsu Sorcerer • Limitless',
+                quote: "Throughout Heaven and Earth, I alone am the honored one.",
+                accentHex: '#00e5ff',
+                glowRgba: 'rgba(0, 229, 255, 0.24)',
+                gradientClasses: 'from-cyan-400 to-indigo-500',
+                badgeClasses: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',
+                textAccentClass: 'text-cyan-400',
+                // Custom Anime Vector Illustration (Satoru Gojo)
+                svgArt: `
+                <svg viewBox="0 0 300 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="gojoBg" cx="50%" cy="50%" r="55%">
+                            <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.4"/>
+                            <stop offset="60%" stop-color="#4f46e5" stop-opacity="0.2"/>
+                            <stop offset="100%" stop-color="#0c0e17" stop-opacity="1"/>
+                        </radialGradient>
+                        <linearGradient id="gojoHair" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="100%" stop-color="#cbd5e1"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="300" height="300" fill="url(#gojoBg)"/>
+                    <!-- Hollow Purple / Infinity Energy Orbs -->
+                    <circle cx="65" cy="85" r="24" fill="#00e5ff" opacity="0.25"/>
+                    <circle cx="235" cy="95" r="28" fill="#a855f7" opacity="0.25"/>
+                    <!-- High Collar Jujutsu Uniform -->
+                    <path d="M65 280 Q85 212 150 212 Q215 212 235 280 Z" fill="#0f172a" stroke="#1e293b" stroke-width="3"/>
+                    <path d="M114 195 L186 195 L182 235 L118 235 Z" fill="#090d16"/>
+                    <circle cx="150" cy="215" r="5" fill="#d97706"/>
+                    <!-- Face -->
+                    <path d="M102 115 C102 174 124 198 150 198 C176 198 198 174 198 115 Z" fill="#f8fafc"/>
+                    <!-- Black Blindfold -->
+                    <path d="M98 122 Q150 116 202 122 L200 152 Q150 146 100 152 Z" fill="#05070c"/>
+                    <!-- Six Eyes Glowing Cyan Aura Through Blindfold -->
+                    <ellipse cx="127" cy="136" rx="10" ry="3.5" fill="#00e5ff" opacity="0.85"/>
+                    <ellipse cx="173" cy="136" rx="10" ry="3.5" fill="#00e5ff" opacity="0.85"/>
+                    <!-- Iconic Spiky White Hair Shooting Upward -->
+                    <polygon points="94,124 72,72 106,96 98,42 128,84 142,26 156,82 178,34 182,86 216,52 198,104 228,84 204,124" fill="url(#gojoHair)"/>
+                    <!-- Subtle White Hair Strands Over Blindfold -->
+                    <polygon points="115,112 122,130 130,112" fill="#e2e8f0"/>
+                    <polygon points="152,110 158,128 166,110" fill="#e2e8f0"/>
+                    <!-- Effortless Confident Smirk -->
+                    <path d="M135 174 Q152 182 168 170" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`
+            }
+        ];
+
+        let activeIndex = 0;
+        let toastTimeout;
+
+        // Initialize the UI
+        function initApp() {
+            renderCharacterCards();
+            selectCharacter(0, false);
+        }
+
+        // Render the 3 selectable character cards at the bottom
+        function renderCharacterCards() {
+            const grid = document.getElementById('character-cards-grid');
+            grid.innerHTML = characters.map((char, idx) => `
+                <button 
+                    onclick="selectCharacter(${idx}, true)"
+                    id="card-${idx}"
+                    class="group text-left glass-panel rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer relative overflow-hidden border border-white/10 focus:outline-none"
+                >
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-2xl p-0.5 bg-gradient-to-br ${char.gradientClasses} shrink-0 shadow-lg group-hover:scale-105 transition-transform">
+                            <div class="w-full h-full rounded-[14px] bg-[#0c0e17] overflow-hidden">
+                                ${char.svgArt}
+                            </div>
+                        </div>
+                        <div class="min-w-0 flex-grow">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-[11px] font-bold uppercase tracking-wider ${char.textAccentClass}">
+                                    ${char.anime}
+                                </span>
+                                <span class="font-display text-xs text-slate-500 font-bold">${char.number}</span>
+                            </div>
+                            <h4 class="font-display text-xl font-bold text-white truncate group-hover:text-cyan-200 transition-colors">
+                                ${char.name}
+                            </h4>
+                            <p class="text-xs text-slate-400 truncate mt-0.5">
+                                "${char.quote}"
+                            </p>
+                        </div>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        // Switch active character & animate quote reveal
+        function selectCharacter(index, scrollToTop = false) {
+            activeIndex = index;
+            const char = characters[index];
+
+            // Update Spotlight Container Borders & Glow
+            const spotlight = document.getElementById('spotlight-container');
+            spotlight.style.borderColor = char.accentHex;
+            spotlight.style.boxShadow = `0 20px 55px -15px ${char.glowRgba}`;
+
+            const glow = document.getElementById('spotlight-glow');
+            glow.style.backgroundColor = char.accentHex;
+
+            // Update Background Giant Kanji
+            const bgKanji = document.getElementById('bg-kanji');
+            bgKanji.innerHTML = `<span class="font-jp font-black text-[28rem] sm:text-[40rem] leading-none">${char.kanji}</span>`;
+
+            // Update Portrait Frame & SVG
+            const avatarFrame = document.getElementById('spotlight-avatar-frame');
+            avatarFrame.className = `relative w-56 h-56 sm:w-72 sm:h-72 rounded-3xl p-1.5 bg-gradient-to-br ${char.gradientClasses} shadow-2xl float-portrait transition-all duration-500`;
+            
+            document.getElementById('spotlight-svg-wrapper').innerHTML = char.svgArt;
+
+            const numBadge = document.getElementById('spotlight-number');
+            numBadge.textContent = char.number;
+            numBadge.className = `absolute -bottom-3 -right-3 px-4 py-1.5 rounded-xl bg-slate-900 border border-white/15 font-display text-lg font-bold tracking-widest ${char.textAccentClass} shadow-xl`;
+
+            // Update Anime Tag & Japanese Name
+            const animeTag = document.getElementById('spotlight-anime');
+            animeTag.textContent = char.anime;
+            animeTag.className = `px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-widest border ${char.badgeClasses}`;
+
+            document.getElementById('spotlight-jp-title').textContent = char.jpName;
+            document.getElementById('spotlight-quote').textContent = `"${char.quote}"`;
+            document.getElementById('spotlight-name').textContent = char.name;
+            document.getElementById('spotlight-epithet').textContent = char.epithet;
+
+            // Re-trigger Quote Slam Animation
+            const animBox = document.getElementById('quote-anim-box');
+            animBox.classList.remove('animate-quote-reveal');
+            void animBox.offsetWidth; // Force reflow
+            animBox.classList.add('animate-quote-reveal');
+
+            // Highlight Selected Card in Bottom Grid
+            characters.forEach((c, idx) => {
+                const card = document.getElementById(`card-${idx}`);
+                if (idx === index) {
+                    card.style.borderColor = c.accentHex;
+                    card.style.backgroundColor = 'rgba(255, 255, 255, 0.08)';
+                } else {
+                    card.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                    card.style.backgroundColor = 'rgba(16, 19, 30, 0.7)';
+                }
+            });
+
+            if (scrollToTop && window.innerWidth < 768) {
+                spotlight.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // Shuffle to a different character
+        function shuffleCharacter() {
+            let nextIndex;
+            do {
+                nextIndex = Math.floor(Math.random() * characters.length);
+            } while (nextIndex === activeIndex && characters.length > 1);
+            
+            selectCharacter(nextIndex, true);
+            showToast(`Summoned ${characters[nextIndex].name}!`);
+        }
+
+        // Copy active quote using fallback-safe execCommand
+        function copyActiveQuote() {
+            const char = characters[activeIndex];
+            const textToCopy = `"${char.quote}" — ${char.name} (${char.anime})`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast(`Copied ${char.name}'s quote!`);
+            } catch (err) {
+                showToast('Unable to copy quote');
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        // Show Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+
+            toast.classList.remove('opacity-0', 'translate-y-6');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-6');
+            }, 2600);
+        }
+
+        // Toggle Deployment Guide Modal
+        function toggleDeployModal(show) {
+            const modal = document.getElementById('deploy-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // Boot on load
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
